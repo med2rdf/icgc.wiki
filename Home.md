@@ -11,3 +11,8 @@ Setup RDF Store
     CREATE USER rdfuser IDENTIFIED BY rdfuser 
     DEFAULT TABLESPACE rdftbs TEMPORARY TABLESPACE temp;
 
+なぜ Summary データではなく、各プロジェクトのデータを使用しているか
+
+ * 未記載
+ * 少量のデータでテストするため
+
