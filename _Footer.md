@@ -1,1 +1,1 @@
-© 2017, github.com/ryotas
+© 2017 github.com/ryotas
