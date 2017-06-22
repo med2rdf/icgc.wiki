@@ -5,6 +5,8 @@
 * [ICGC Data Portal](https://dcc.icgc.org/releases) の表形式のデータをデータベースに格納します
 * マッピング定義（R2RML で記載）に従ってデータを RDF に変換します
 
+詳細は以下のページを参照
+
 * [[データの取得とデータベースへの格納]]
 * [[データの変換（Oracle Database を使用）]]
 
