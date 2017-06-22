@@ -1,18 +1,15 @@
-Welcome to the linked-icgc wiki!
+このプロジェクトは ICGC Data Portal のデータを再利用性の高い RDF に変換することを目的としています。
 
-Setup RDF Store
+### データ変換の手順
 
-    CREATE BIGFILE TABLESPACE rdftbs
-    DATAFILE '/u01/app/oracle/oradata/orcl/rdftbs01.dbf' SIZE 5G;
+* [ICGC Data Portal](https://dcc.icgc.org/releases) の表形式のデータをデータベースに格納します
+* マッピング定義（R2RML で記載）に従ってデータを RDF に変換します
 
-    GRANT INHERIT PRIVILEGES ON USER sys TO mdsys;
-    EXECUTE SEM_APIS.CREATE_SEM_NETWORK('rdftbs');
+* [[データの取得とデータベースへの格納]]
+* [[データの変換（Oracle Database を使用）]]
 
-    CREATE USER rdfuser IDENTIFIED BY rdfuser 
-    DEFAULT TABLESPACE rdftbs TEMPORARY TABLESPACE temp;
+### RDF データの定義方針
 
-なぜ Summary データではなく、各プロジェクトのデータを使用しているか
-
- * 未記載
- * 少量のデータでテストするため
-
+* [DBCLS のガイドライン](http://wiki.lifesciencedb.jp/mw/RDFizingDatabaseGuideline)に従います
+* 参照するオントロジー： FALDO（変異のゲノム位置）
+* 参照する外部 RDF リソース： UniProt（遺伝子名）
