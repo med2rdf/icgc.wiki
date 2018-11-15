@@ -1,6 +1,12 @@
 
 Ubuntu 18.04
 
+## Scripts
+
+Pull this repository
+
+    $ git clone https://github.com/med2rdf/icgc.git
+
 ## Install Docker
 
     $ sudo apt-get update
