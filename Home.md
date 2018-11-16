@@ -9,9 +9,19 @@ Pull this repository
 
 ## Install Docker
 
+Add the OS user to docker group and login again to the console.
+
+    $ sudo groupadd docker
+    $ sudo usermod -aG docker $USER
+    $ exit
+
+Install docker via apt.
+
     $ sudo apt-get update
     $ sudo apt install docker.io
     $ sudo systemctl start docker
+    $ docker --version
+    Docker version 18.06.1-ce, build e68fc7a
 
 ## Download Data
 
@@ -19,11 +29,14 @@ Pull this repository
     $ cd oracle
     $ git clone https://github.com/oracle/docker-images.git
 
-Build docker image (needs 4GB memory = EC2 t2.medium)
+## Oracle Database (triplestore)
+
+Build docker image (needs 4GB memory = EC2 t2.medium) for Oracle Database.
 
     $ cd ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/
-    $ sudo bash buildDockerImage.sh -v 12.2.0.1 -e
+    $ bash buildDockerImage.sh -v 12.2.0.1 -e
 
+Run a docker container.
 
     $ cd
     $ sudo docker run --name oracle \
@@ -31,32 +44,18 @@ Build docker image (needs 4GB memory = EC2 t2.medium)
       -v $PWD/icgc:/opt/icgc \
       oracle/database:12.2.0.1-ee
 
+Configure triplestore.
+
+    $ docker exec -it oracle sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/setup.sql
+
 ## Download Data
 
-    $ sh 01_projects.sh projects_2018_02_14_10_50_42.tsv
+    $ sh download/01_projects.sh projects_2018_02_14_10_50_42.tsv
 
 ## Generate RDF Data
 
-
-```
-
-git clone https://github.com/med2rdf/icgc.git
-
-docker run
-  --name oracle \
-  -p 1521:1521 \
-  -e ORACLE_PWD=Welcome1 \
-  -v $PWD/icgc:/opt/icgc \
-  oracle/database:12.2.0.1-ee
-
-docker exec -it oracle sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/setup.sql
-
-docker exec -it oracle sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/00_user.sql
-
-docker exec -it oracle sh /opt/icgc/scripts/00_run.sh download/projects.tsv
-
-```
-
+    $ docker exec -it oracle sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/00_user.sql
+    $ docker exec -it oracle sh /opt/icgc/scripts/00_run.sh download/projects.tsv
 
 
 
