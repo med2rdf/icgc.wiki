@@ -22,8 +22,14 @@ Pull this repository
 Build docker image (needs 4GB memory = EC2 t2.medium)
 
     $ cd ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/
-    $ ./buildDockerImage.sh -v 12.2.0.1 -e
+    $ sudo bash buildDockerImage.sh -v 12.2.0.1 -e
 
+
+    $ cd
+    $ sudo docker run --name oracle \
+      -p 1521:1521 -e ORACLE_PWD=Welcome1 \
+      -v $PWD/icgc:/opt/icgc \
+      oracle/database:12.2.0.1-ee
 
 ## Download Data
 
