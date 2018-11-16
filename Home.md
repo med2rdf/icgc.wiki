@@ -50,7 +50,13 @@ Configure triplestore.
 
 ## Download Data
 
-    $ sh download/01_projects.sh projects_2018_02_14_10_50_42.tsv
+Create project list (project.tsv).
+
+    $ bash download/01_projects.sh projects_2018_02_14_10_50_42.tsv
+
+Download all files.
+
+    $ bash 02_download_all.sh projects.tsv
 
 ## Generate RDF Data
 
