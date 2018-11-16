@@ -63,7 +63,10 @@ Download all files.
     $ docker exec -it oracle sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/00_user.sql
     $ docker exec -it oracle sh /opt/icgc/scripts/00_run.sh download/projects.tsv
 
+## Ontologies
 
+* hco: https://github.com/med2rdf/hco
+* med2rdf: https://github.com/med2rdf/med2rdf-ontology
 
 
 
