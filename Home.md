@@ -26,13 +26,13 @@ Install docker via apt.
     $ docker --version
     Docker version 18.06.1-ce, build e68fc7a
 
-### Download Data
+### Get Oracle Dockerfile
 
     $ mkdir oracle
     $ cd oracle
     $ git clone https://github.com/oracle/docker-images.git
 
-### Oracle Database (triplestore)
+### Oracle Database
 
 Build docker image (needs 4GB memory = EC2 t2.medium) for Oracle Database.
 
