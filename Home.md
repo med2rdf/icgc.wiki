@@ -55,7 +55,8 @@ Configure triplestore.
 
 Create project list (project.tsv).
 
-    $ bash download/01_projects.sh projects_2018_02_14_10_50_42.tsv
+    $ cd scripts/download/
+    $ bash 01_projects.sh projects_2018_02_14_10_50_42.tsv
 
 Download all files.
 
