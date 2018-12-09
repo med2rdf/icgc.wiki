@@ -53,16 +53,18 @@ Configure triplestore.
 
 ### Download Data
 
-Create project list (project.tsv).
+Create project list: `project.tsv`
 
     $ cd scripts/download/
     $ bash 01_projects.sh projects_2018_02_14_10_50_42.tsv
 
-Download all files.
+Download all files. Use `projects_test.tsv` for testing.
 
     $ bash 02_download_all.sh projects.tsv
 
 ### Generate RDF Data
+
+Use `projects_test.tsv` for testing.
 
     $ docker exec -it oracle sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/00_user.sql
     $ docker exec -it oracle sh /opt/icgc/scripts/00_run.sh download/projects.tsv
