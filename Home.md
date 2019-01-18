@@ -2,7 +2,8 @@ The aim of this project is to generate RDF data from the (table format) data fro
 
 ## How to generate RDF data
 
-Ubuntu 18.04
+* Ubuntu 18.04
+* For using AWS, EC2 t2.medium (4GB memory) is recommended.
 
 ### Get scripts
 
@@ -26,28 +27,33 @@ Install docker via apt.
     $ docker --version
     Docker version 18.06.1-ce, build e68fc7a
 
-### Get Oracle Dockerfile
+### Install Oracle Database
+
+Get Dockerfile to build Docker image of Oracle Database.
 
     $ mkdir oracle
     $ cd oracle
     $ git clone https://github.com/oracle/docker-images.git
 
-### Oracle Database
+Download Oracle Database 18.3.0 from [here](https://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html), and put it in this directory.
 
-Build docker image (needs 4GB memory = EC2 t2.medium) for Oracle Database.
+    $ mv LINUX.X64_180000_db_home.zip \
+      ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/18.3.0/
+
+Build docker image (needs 4GB memory).
 
     $ cd ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/
-    $ bash buildDockerImage.sh -v 12.2.0.1 -e
+    $ bash buildDockerImage.sh -v 18.3.0 -e
 
-Run a docker container.
+Launch Oracle Database on a docker container.
 
     $ cd
-    $ sudo docker run --name oracle \
+    $ docker run --name oracle \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
       -v $PWD/icgc:/opt/icgc \
-      oracle/database:12.2.0.1-ee
+      oracle/database:18.3.0-ee
 
-Configure triplestore.
+Configure the database as a triplestore.
 
     $ docker exec -it oracle sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/setup.sql
 
