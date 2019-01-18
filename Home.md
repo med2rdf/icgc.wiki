@@ -50,13 +50,13 @@ Launch Oracle Database on a docker container.
     $ cd
     $ docker run --name oracle \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
-      -v $PWD/icgc:/opt/icgc \
+      -v $HOME:/host-home \
       oracle/database:18.3.0-ee
 
 Configure the database as a triplestore.
 
     $ docker exec -it oracle \
-      sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/setup.sql
+      sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/host-home/icgc/scripts/setup.sql
 
 ### Download Data
 
@@ -74,9 +74,9 @@ Download all files. Use `projects_test.tsv` for testing.
 Use `projects_test.tsv` for testing.
 
     $ docker exec -it oracle \
-      sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/opt/icgc/scripts/00_user.sql
+      sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/host-home/icgc/scripts/00_user.sql
     $ docker exec -it oracle \
-      sh /opt/icgc/scripts/00_run.sh download/projects.tsv
+      sh /host-home/icgc/scripts/00_run.sh download/projects.tsv
 
 ## Ontologies
 
