@@ -47,7 +47,6 @@ Build docker image (needs 4GB memory).
 
 Launch Oracle Database on a docker container.
 
-    $ cd
     $ docker run --name oracle \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
       -v $HOME:/host-home \
