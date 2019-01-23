@@ -4,6 +4,7 @@ The aim of this project is to generate RDF data from the (table format) data fro
 
 * Ubuntu 18.04
 * For using AWS, EC2 t2.medium (4GB memory) is recommended.
+* For generating the whole data, 250GB disk space is needed.
 
 ### Get scripts
 
