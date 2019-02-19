@@ -60,6 +60,8 @@ Configure the database as a triplestore.
 
 ### Download Data
 
+Download the latest project list from [Data Portal](https://dcc.icgc.org/projects/details).
+
 Create project list: `project.tsv`
 
     $ cd scripts/download/
