@@ -60,7 +60,7 @@ Configure the database as a triplestore.
 
 ### Download Data
 
-Download the latest project list from [Data Portal](https://dcc.icgc.org/projects/details).
+For downloading the latest project list, access [Data Portal](https://dcc.icgc.org/projects/details), click Available Data Type > SSM, and click "Export Table as TSV" icon.
 
 Create project list: `project.tsv`
 
