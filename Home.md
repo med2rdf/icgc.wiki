@@ -75,11 +75,13 @@ Download all files. Use `projects_test.tsv` for testing.
 
 Use `projects_test.tsv` for testing.
 
+    $ chmod 777 ~/icgc/log ~/icgc/output
     $ docker start oracle
     $ docker exec -it oracle \
       sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/host-home/icgc/scripts/00_user.sql
     $ docker exec -it oracle \
-      sh /host-home/icgc/scripts/00_run.sh download/projects.tsv
+      sh /host-home/icgc/scripts/00_run.sh download/projects.tsv \
+      > ~/icgc/log/main.log
 
 ## Ontologies
 
