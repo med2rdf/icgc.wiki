@@ -75,6 +75,7 @@ Download all files. Use `projects_test.tsv` for testing.
 
 Use `projects_test.tsv` for testing.
 
+    $ docker start oracle
     $ docker exec -it oracle \
       sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/host-home/icgc/scripts/00_user.sql
     $ docker exec -it oracle \
