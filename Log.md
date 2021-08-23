@@ -43,15 +43,27 @@ Build docker image (needs 4GB memory).
 
 Launch Oracle Database on a docker container.
 
-    $ docker run --name oracle \
-      -p 1521:1521 -e ORACLE_PWD=Welcome1 \
+    $ docker run --name oracle2 \
+      -p 1522:1521 -e ORACLE_PWD=Welcome1 \
       -v $HOME:/host-home \
       oracle/database:18.4.0-xe
+
+Once you got the message below, you can quit with Ctl+C.
+
+    #########################
+    DATABASE IS READY TO USE!
+    #########################
+
+### Install Oracle Database
+
+Start the conteiner.
+
+    $ docker start oracle
 
 Configure the database as a triplestore.
 
     $ docker exec -it oracle \
-      sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/host-home/icgc/scripts/setup.sql
+      sqlplus sys/Welcome1@XEPDB1 as sysdba @/host-home/icgc/scripts/setup.sql
 
 ### Download Data
 
@@ -73,9 +85,9 @@ Use `projects_test.tsv` for testing.
     $ chmod 777 ~/icgc/log ~/icgc/output
     $ docker start oracle
     $ docker exec -it oracle \
-      sqlplus sys/Welcome1@ORCLPDB1 as sysdba @/host-home/icgc/scripts/00_user.sql
+      sqlplus sys/Welcome1@XEPDB1 as sysdba @/host-home/icgc/scripts/00_user.sql
     $ docker exec -it oracle \
-      sh /host-home/icgc/scripts/00_run.sh download/projects.tsv \
+      sh /host-home/icgc/scripts/00_run.sh download/projects_test.tsv \
       > ~/icgc/log/main.log
 
 ## Ontologies
