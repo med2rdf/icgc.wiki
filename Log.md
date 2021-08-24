@@ -72,7 +72,7 @@ For downloading the latest project list, access [Data Portal](https://dcc.icgc.o
 Create project list: `project.tsv`
 
     $ cd scripts/download/
-    $ bash 01_projects.sh projects_2018_02_14_10_50_42.tsv > projects.tsv
+    $ bash 01_projects.sh projects_2021_08_23_03_37_00.tsv > projects.tsv
 
 Download all files. Use `projects_test.tsv` instead for testing.
 
