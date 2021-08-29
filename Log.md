@@ -65,6 +65,11 @@ Configure the database as a triplestore.
     $ docker exec -it oracle \
       sqlplus sys/Welcome1@XEPDB1 as sysdba @/host-home/icgc/scripts/setup.sql
 
+Create a user.
+
+    $ docker exec -it oracle \
+      sqlplus sys/Welcome1@XEPDB1 as sysdba @/host-home/icgc/scripts/00_user.sql
+
 ### Download Data
 
 For downloading the latest project list, access [Data Portal](https://dcc.icgc.org/projects/details), click Available Data Type > SSM, and click "Export Table as TSV" icon.
@@ -74,20 +79,26 @@ Create project list: `project.tsv`
     $ cd scripts/download/
     $ bash 01_projects.sh projects_2021_08_23_03_37_00.tsv > projects.tsv
 
+Download test datasets.
+
+    $ bash 02_download_all.sh projects_test.tsv
+
 Download all files. Use `projects_test.tsv` instead for testing.
 
     $ bash 02_download_all.sh projects.tsv
 
 ### Generate RDF Data
 
-Use `projects_test.tsv` for testing.
+Use `projects_test.tsv` for test datasets.
 
-    $ chmod 777 ~/icgc/log ~/icgc/output
-    $ docker start oracle
-    $ docker exec -it oracle \
-      sqlplus sys/Welcome1@XEPDB1 as sysdba @/host-home/icgc/scripts/00_user.sql
     $ docker exec -it oracle \
       sh /host-home/icgc/scripts/00_run.sh download/projects_test.tsv \
+      > ~/icgc/log/main.log
+
+For all datasets.
+
+    $ docker exec -it oracle \
+      sh /host-home/icgc/scripts/00_run.sh download/projects.tsv \
       > ~/icgc/log/main.log
 
 ## Ontologies
